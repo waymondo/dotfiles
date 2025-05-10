@@ -1,0 +1,28 @@
+[user]
+  name = justin talbott
+[github]
+  user = waymondo
+[core]
+  excludesfile = ~/.gitignore
+[push]
+  default = matching
+  autoSetupRemote = true
+[fetch]
+  prune = true
+[advice]
+  statusHints = false
+[gpg]
+  program = gpg
+[init]
+  defaultBranch = main
+[rerere]
+  enabled = true
+  autoUpdate = true
+[branch]
+  sort = -committerdate
+[tag]
+  sort = version:refname
+[diff]
+  algorithm = histogram
+  colorMoved = plain
+  renames = true

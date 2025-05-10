@@ -1,0 +1,19 @@
+theme = dark:catppuccin-frappe,light:catppuccin-latte
+font-family = JetBrains Mono
+font-size = 15
+
+unfocused-split-opacity = 0.98
+split-divider-color = 444260
+
+mouse-hide-while-typing = true
+
+fullscreen = true
+
+clipboard-read = allow
+clipboard-write = allow
+
+quick-terminal-position = bottom
+
+macos-non-native-fullscreen = true
+macos-option-as-alt = true
+
