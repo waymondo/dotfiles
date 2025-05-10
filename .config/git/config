@@ -11,8 +11,6 @@
   prune = true
 [advice]
   statusHints = false
-[gpg]
-  program = gpg
 [init]
   defaultBranch = main
 [rerere]
