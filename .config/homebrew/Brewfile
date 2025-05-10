@@ -1,6 +1,7 @@
 brew "asdf"
 brew "fzf"
 brew "git"
+brew "gpg"
 brew "helix"
 brew "gitu"
 brew "stow"

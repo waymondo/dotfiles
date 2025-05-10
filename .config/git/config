@@ -1,7 +1,3 @@
-[user]
-  name = justin talbott
-[github]
-  user = waymondo
 [push]
   default = matching
   autoSetupRemote = true
@@ -22,3 +18,9 @@
   algorithm = histogram
   colorMoved = plain
   renames = true
+[commit]
+  gpgsign = true
+[gpg]
+  program = gpg
+[include]
+  path = ~/.gitconfig.local
