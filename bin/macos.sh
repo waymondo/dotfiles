@@ -22,7 +22,7 @@ else
     echo "✅ Homebrew installation complete."
 fi
 
-/opt/homebrew/bin/brew bundle --file=.Brewfile
+/opt/homebrew/bin/brew bundle --file=.config/homebrew/Brewfile
 eval "$(/opt/homebrew/bin/brew shellenv)" && stow .
 
 

@@ -1,3 +1,4 @@
+brew "asdf"
 brew "fzf"
 brew "git"
 brew "helix"

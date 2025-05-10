@@ -2,4 +2,4 @@
 \.gitignore
 \.DS_Store
 ^/README.*
-macos
+bin
