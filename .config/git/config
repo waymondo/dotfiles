@@ -2,8 +2,6 @@
   name = justin talbott
 [github]
   user = waymondo
-[core]
-  excludesfile = ~/.gitignore
 [push]
   default = matching
   autoSetupRemote = true
