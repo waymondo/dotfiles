@@ -1,32 +1,29 @@
 #!/bin/sh
 
 if xcode-select -p >/dev/null 2>&1; then
-    echo "✅ Xcode Command Line Tools already installed."
+  echo "✅ Xcode Command Line Tools already installed."
 else
-    echo "🔧 Xcode Command Line Tools not found. Installing..."
-    xcode-select --install
-
-    echo "⏳ Waiting for Xcode Command Line Tools installation to complete..."
-    while ! xcode-select -p >/dev/null 2>&1; do
-        sleep 1
-    done
+  echo "🔧 Xcode Command Line Tools not found. Installing..."
+  xcode-select --install
+  echo "⏳ Waiting for Xcode Command Line Tools installation to complete..."
+  while ! xcode-select -p >/dev/null 2>&1; do
+    sleep 1
+  done
 fi
 
 if [ -x /opt/homebrew/bin/brew ]; then
-    echo "✅ Homebrew is already installed."
+  echo "✅ Homebrew is already installed."
 else
-    echo "🍺 Homebrew not found. Installing Homebrew..."
-
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-    echo "✅ Homebrew installation complete."
+  echo "🍺 Homebrew not found. Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  echo "✅ Homebrew installation complete."
 fi
 
 /opt/homebrew/bin/brew bundle --file=.config/homebrew/Brewfile
 eval "$(/opt/homebrew/bin/brew shellenv)" && stow .
+touch ~/.gitconfig.local
 
-
-echo "writing defaults"
+echo "🔧 Writing defaults"
 
 # key repeat
 defaults write -g InitialKeyRepeat -int 15
@@ -52,3 +49,12 @@ defaults write com.apple.menuextra.clock "DateFormat" -string "\"EEE d MMM HH:mm
 # defaults write com.apple.Safari "ShowFullURLInSmartSearchField" -bool "true"
 
 defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
+
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
+
+read -p "Log out to force loading all defaults? (y/N): " confirm
+if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
+  osascript -e 'tell application "System Events" to log out'
+else
+  echo "✅ Done"
+fi

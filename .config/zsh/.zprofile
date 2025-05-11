@@ -28,3 +28,5 @@ setopt autocd
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(fzf --zsh)"
+
+gpg-connect-agent /bye >/dev/null
