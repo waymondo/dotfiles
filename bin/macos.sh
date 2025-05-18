@@ -19,8 +19,8 @@ else
   echo "✅ Homebrew installation complete."
 fi
 
-/opt/homebrew/bin/brew bundle --file=.config/homebrew/Brewfile
-eval "$(/opt/homebrew/bin/brew shellenv)" && stow .
+HOMEBREW_NO_AUTO_UPDATE=1 /opt/homebrew/bin/brew bundle --file=.config/homebrew/Brewfile
+eval "$(/opt/homebrew/bin/brew shellenv)" && stow -t ~/ .
 touch ~/.gitconfig.local
 
 echo "🔧 Writing defaults"

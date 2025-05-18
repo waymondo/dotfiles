@@ -1,19 +1,8 @@
 # dotfiles
 
-## Install / Update
-
 On macOS:
 
 ```
-git clone git@github.com:waymondo/mondotfiles.git "$HOME/dotfiles"
-cd ~/dotfiles
+git clone git@github.com:waymondo/mondotfiles.git && cd "$(basename "$_" .git)"
 ./bin/macos.sh
-```
-
-## Syncing
-
-This uses [Stow](https://www.gnu.org/software/stow/) to sync dotfiles to the `$HOME` folder. After adding a new file or directory to sync here, run:
-
-```
-stow .
 ```
