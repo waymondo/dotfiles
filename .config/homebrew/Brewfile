@@ -4,6 +4,8 @@ brew "git"
 brew "gitu"
 brew "gpg"
 brew "helix"
+brew "pgcli"
 brew "pinentry-mac"
 brew "stow"
+
 cask "ghostty"

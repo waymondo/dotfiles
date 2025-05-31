@@ -1,0 +1,7 @@
+[main]
+multi_line = True
+auto_expand = True
+show_bottom_toolbar = False
+less_chatty = True
+min_num_menu_lines = 2
+syntax_style = monokai
