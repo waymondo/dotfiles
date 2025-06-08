@@ -19,9 +19,25 @@ else
   echo "✅ Homebrew installation complete."
 fi
 
-HOMEBREW_NO_AUTO_UPDATE=1 /opt/homebrew/bin/brew bundle --file=.config/homebrew/Brewfile
-eval "$(/opt/homebrew/bin/brew shellenv)" && stow -t ~/ .
+eval "$(/opt/homebrew/bin/brew shellenv)"
+HOMEBREW_NO_AUTO_UPDATE=1 brew bundle --file=.config/homebrew/Brewfile
+
+stow -t ~/ .
+
 touch ~/.gitconfig.local
+
+echo "🔧 Setting up asdf"
+while IFS= read -r line; do
+  [[ -z "$line" ]] && continue
+
+  plugin=$(echo "$line" | awk '{print $1}')
+
+  echo "Adding plugin: $plugin"
+  asdf plugin add "$plugin"
+
+  echo "Installing: $line"
+  asdf install $line
+done < "$HOME/.tool-versions"
 
 echo "🔧 Writing defaults"
 
