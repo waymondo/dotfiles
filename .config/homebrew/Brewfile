@@ -7,5 +7,7 @@ brew "helix"
 brew "pgcli"
 brew "pinentry-mac"
 brew "stow"
+brew "yazi"
+brew "zoxide"
 
 cask "ghostty"
