@@ -1,4 +1,5 @@
 brew "asdf"
+brew "direnv"
 brew "fzf"
 brew "git"
 brew "gitu"
