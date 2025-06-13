@@ -40,33 +40,14 @@ while IFS= read -r line; do
 done < "$HOME/.tool-versions"
 
 echo "🔧 Writing defaults"
-
-# key repeat
-defaults write -g InitialKeyRepeat -int 15
 defaults write -g KeyRepeat -int 2
-defaults write NSGlobalDomain com.apple.keyboard.fnState -bool true
-
-# mouse
-defaults write NSGlobalDomain com.apple.mouse.scaling -float "0.5"
-
-# plain text edit
-defaults write com.apple.TextEdit "RichText" -bool "false"
-
-# hide the dock
-defaults write com.apple.dock "autohide" -bool "true"
-
-# menu bar clock
-defaults write com.apple.menuextra.clock "DateFormat" -string "\"EEE d MMM HH:mm\""
-
-# safari
-# defaults write com.apple.Safari IncludeInternalDebugMenu -bool true
-# defaults write com.apple.Safari IncludeDevelopMenu -bool true
-# defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true
-# defaults write com.apple.Safari "ShowFullURLInSmartSearchField" -bool "true"
-
-defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
-
-defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
+defaults write -g ApplePressAndHoldEnabled -bool false
+defaults write -g com.apple.keyboard.fnState -bool true
+defaults write -g com.apple.mouse.scaling -float 4.0
+defaults write -g NSAutomaticCapitalizationEnabled -bool false
+defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
+defaults write com.apple.LaunchServices LSQuarantine -bool false
+defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 
 read -p "Log out to force loading all defaults? (y/N): " confirm
 if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
