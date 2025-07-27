@@ -175,7 +175,7 @@
 
 (use-package transform-symbol-at-point
   :bind
-  ("s-;" . transform-symbol-at-point-map))
+  ("C-c ;" . transform-symbol-at-point-map))
 
 (use-feature indent
   :custom
@@ -201,11 +201,10 @@
   :bind
   ("DEL" . backward-delete-char-untabify)
   ("M-`" . list-processes)
-  ("s-P" . execute-extended-command)
-  ("s-z" . undo-only)
-  ("s-Z" . undo-redo)
+  ("C-z" . undo-only)
+  ("C-M-z" . undo-redo)
   ("<escape>" . keyboard-escape-quit)
-  ("<s-return>" . eol-then-newline)
+  ("C-<return>" . eol-then-newline)
   ([remap newline] . reindent-then-newline-and-indent)
   (:map minibuffer-local-map
         ("<escape>"  . abort-recursive-edit)
@@ -305,14 +304,14 @@
 
 (use-package multiple-cursors
   :bind
-  ("s-d"     . mc/mark-next-like-this)
-  ("C-c s-d" . mc/mark-all-like-this-dwim)
+  ("C->" . mc/mark-next-like-this)
+  ("C-c C->" . mc/mark-all-like-this-dwim)
   :hook
   (before-save . mc/keyboard-quit))
 
 (use-feature misc
   :bind
-  ("s-D" . duplicate-dwim))
+  ("C-c d" . duplicate-dwim))
 
 ;;;;; Completion
 
@@ -742,7 +741,7 @@
 (use-package rspec-mode
   :after ruby-mode
   :bind
-  (:map rspec-compilation-mode-map ("s-R" . rspec-rerun)))
+  (:map rspec-compilation-mode-map ("C-c R" . rspec-rerun)))
 
 (use-package minitest
   :after ruby-mode
@@ -751,7 +750,7 @@
   :custom
   (minitest-keymap-prefix (kbd "C-c ."))
   :bind
-  (:map minitest-compilation-mode-map ("s-R" . minitest-rerun)))
+  (:map minitest-compilation-mode-map ("C-c R" . minitest-rerun)))
 
 (use-package inf-ruby
   :hook
