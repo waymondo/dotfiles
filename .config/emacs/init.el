@@ -61,10 +61,6 @@
   :custom
   (disabled-command-function nil))
 
-(use-feature menu-bar
-  :init
-  (menu-bar-mode -1))
-
 ;;;;; Processes, Shells, Compilation
 
 (use-feature comint
