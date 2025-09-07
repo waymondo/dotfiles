@@ -572,7 +572,7 @@
 (use-feature project
   :demand t
   :bind-keymap
-  ("s-p" . project-prefix-map)
+  ("C-c p" . project-prefix-map)
   :chords
   (";t" . project-find-file)
   :custom
@@ -1046,9 +1046,11 @@
   :config
   (fringe-mode (frame-char-height)))
 
-(use-package monokai-pro-theme
+(use-package everforest
+  :vc
+  (:url "https://github.com/Theory-of-Everything/everforest-emacs.git")
   :init
-  (load-theme 'monokai-pro t))
+  (load-theme 'everforest-hard-dark t))
 
 (use-package popper
   :bind
