@@ -21,3 +21,5 @@ eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"
 
 gpgconf --launch gpg-agent
+
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

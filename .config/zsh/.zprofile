@@ -1,6 +1,6 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-export VISUAL=hx
+export VISUAL="zed --wait"
 export EDITOR=$VISUAL
 export GPG_TTY=$(tty)
 export PATH="$HOME/.asdf/shims:$PATH"

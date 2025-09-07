@@ -1,0 +1,19 @@
+{
+  "base_keymap": "Emacs",
+  "collaboration_panel": {
+    "button": false
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": false
+    }
+  },
+  "tab_bar": {
+    "show": false
+  },
+  "toolbar": {
+    "quick_actions": false
+  },
+  "use_system_path_prompts": false,
+  "use_system_prompts": false
+}
