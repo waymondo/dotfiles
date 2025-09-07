@@ -12,3 +12,4 @@ brew "yazi"
 brew "zoxide"
 
 cask "ghostty"
+cask "zed"
