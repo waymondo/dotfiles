@@ -15,5 +15,6 @@
     "quick_actions": false
   },
   "use_system_path_prompts": false,
-  "use_system_prompts": false
+  "use_system_prompts": false,
+  "vertical_scroll_margin": 99
 }
