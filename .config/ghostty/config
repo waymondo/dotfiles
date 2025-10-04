@@ -1,4 +1,3 @@
-theme = Everforest Dark - Hard
 font-family = JetBrains Mono
 font-size = 15
 
@@ -16,4 +15,3 @@ quick-terminal-position = bottom
 
 macos-non-native-fullscreen = true
 macos-option-as-alt = true
-
