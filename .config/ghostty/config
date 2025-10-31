@@ -15,3 +15,6 @@ quick-terminal-position = bottom
 
 macos-non-native-fullscreen = true
 macos-option-as-alt = true
+
+window-padding-x = 15
+window-padding-y = 15
