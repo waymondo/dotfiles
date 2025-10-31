@@ -1,6 +1,7 @@
 brew "asdf"
 brew "direnv"
 brew "fzf"
+brew "gh"
 brew "git"
 brew "gitu"
 brew "gpg"
