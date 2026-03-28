@@ -26,20 +26,7 @@ stow -t ~/ .
 
 touch ~/.gitconfig.local
 
-echo "🔧 Setting up asdf"
-while IFS= read -r line; do
-  [[ -z "$line" ]] && continue
-
-  plugin=$(echo "$line" | awk '{print $1}')
-
-  echo "Adding plugin: $plugin"
-  asdf plugin add "$plugin"
-
-  echo "Installing: $line"
-  asdf install $line
-done < "$HOME/.tool-versions"
-
-echo "🔧 Writing defaults"
+mise install -y
 defaults write -g KeyRepeat -int 2
 defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g com.apple.keyboard.fnState -bool true
