@@ -20,7 +20,3 @@ eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"
 eval "$(mise activate zsh)"
-
-gpgconf --launch gpg-agent
-
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
