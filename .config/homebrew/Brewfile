@@ -1,4 +1,3 @@
-brew "direnv"
 brew "fzf"
 brew "gh"
 brew "git"

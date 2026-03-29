@@ -18,5 +18,4 @@ autoload -Uz compinit && compinit
 
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
-eval "$(direnv hook zsh)"
 eval "$(mise activate zsh)"
