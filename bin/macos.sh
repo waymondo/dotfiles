@@ -20,7 +20,8 @@ else
 fi
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
-HOMEBREW_NO_AUTO_UPDATE=1 brew bundle --file=.config/homebrew/Brewfile
+brew list --cask ghostty >/dev/null 2>&1 || brew install --cask ghostty
+brew list --cask zed >/dev/null 2>&1 || brew install --cask zed
 
 echo "🔗 Linking dotfiles..."
 src="$(pwd)"
@@ -34,7 +35,10 @@ link .zshenv
 
 touch ~/.gitconfig.local
 
+command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
+
 mise install -y
+
 defaults write -g KeyRepeat -int 2
 defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g com.apple.keyboard.fnState -bool true
