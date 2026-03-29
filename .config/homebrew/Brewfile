@@ -1,5 +1,4 @@
 brew "mise"
-brew "stow"
 
 cask "ghostty"
 cask "zed"

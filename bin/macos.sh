@@ -22,7 +22,15 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 HOMEBREW_NO_AUTO_UPDATE=1 brew bundle --file=.config/homebrew/Brewfile
 
-stow -t ~/ .
+echo "🔗 Linking dotfiles..."
+src="$(pwd)"
+link() { ln -sf "$src/$1" "$HOME/$1" && echo "  linked ~/$1"; }
+find .config .ssh -type f | while IFS= read -r f; do
+  mkdir -p "$HOME/$(dirname "$f")"
+  link "$f"
+done
+link .hushlogin
+link .zshenv
 
 touch ~/.gitconfig.local
 
