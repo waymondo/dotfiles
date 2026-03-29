@@ -16,6 +16,6 @@ setopt share_history
 autoload colors && colors
 autoload -Uz compinit && compinit
 
+eval "$(mise activate zsh)"
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
-eval "$(mise activate zsh)"

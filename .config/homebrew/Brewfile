@@ -1,10 +1,5 @@
-brew "fzf"
-brew "gh"
-brew "git"
-brew "gitu"
 brew "mise"
 brew "stow"
-brew "zoxide"
 
 cask "ghostty"
 cask "zed"
