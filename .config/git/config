@@ -18,9 +18,5 @@
   algorithm = histogram
   colorMoved = plain
   renames = true
-[commit]
-  gpgsign = true
-[gpg]
-  program = gpg
 [include]
   path = ~/.gitconfig.local
