@@ -11,17 +11,10 @@ else
   done
 fi
 
-if [ -x /opt/homebrew/bin/brew ]; then
-  echo "✅ Homebrew is already installed."
-else
-  echo "🍺 Homebrew not found. Installing Homebrew..."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  echo "✅ Homebrew installation complete."
-fi
-
-eval "$(/opt/homebrew/bin/brew shellenv)"
-brew list --cask ghostty >/dev/null 2>&1 || brew install --cask ghostty
-brew list --cask zed >/dev/null 2>&1 || brew install --cask zed
+command -v /opt/nanobrew/prefix/bin/nb >/dev/null 2>&1 || curl -fsSL https://nanobrew.trilok.ai/install | bash
+export PATH="/opt/nanobrew/prefix/bin:$PATH"
+nb install --cask ghostty
+nb install --cask zed
 
 echo "🔗 Linking dotfiles..."
 src="$(pwd)"
