@@ -1,16 +1,5 @@
 #!/bin/sh
 
-if xcode-select -p >/dev/null 2>&1; then
-  echo "✅ Xcode Command Line Tools already installed."
-else
-  echo "🔧 Xcode Command Line Tools not found. Installing..."
-  xcode-select --install
-  echo "⏳ Waiting for Xcode Command Line Tools installation to complete..."
-  while ! xcode-select -p >/dev/null 2>&1; do
-    sleep 1
-  done
-fi
-
 command -v /opt/nanobrew/prefix/bin/nb >/dev/null 2>&1 || curl -fsSL https://nanobrew.trilok.ai/install | bash
 export PATH="/opt/nanobrew/prefix/bin:$PATH"
 nb install --cask ghostty
