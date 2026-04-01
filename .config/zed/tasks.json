@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Gitu",
+    "command": "gitu",
+    "hide": "on_success",
+    "reveal_target": "center",
+    "show_summary": false,
+    "show_command": false,
+  },
+]
