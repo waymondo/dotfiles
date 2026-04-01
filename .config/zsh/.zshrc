@@ -2,7 +2,6 @@ zstyle ':completion:*:*:*:*:*' menu select
 
 bindkey -e
 
-PROMPT="%F{yellow}%~%f %F{yellow}%#%f "
 HISTSIZE=1000000
 SAVEHIST=1000000
 
@@ -19,3 +18,4 @@ autoload -Uz compinit && compinit
 eval "$(~/.local/bin/mise activate zsh)"
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
+eval "$(starship init zsh)"

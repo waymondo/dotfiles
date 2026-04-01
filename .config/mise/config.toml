@@ -1,4 +1,8 @@
 [tools]
-fzf="latest"
-gitu="latest"
-zoxide="latest"
+bat = "latest"
+fzf = "latest"
+gitu = "latest"
+lsd = "latest"
+rg = "latest"
+starship = "latest"
+zoxide = "latest"
