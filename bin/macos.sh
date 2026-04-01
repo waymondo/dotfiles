@@ -29,6 +29,7 @@ defaults write -g NSAutomaticCapitalizationEnabled -bool false
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 defaults write com.apple.desktopservices DSDontWriteNetworkStores true
+defaults write com.apple.dock mineffect -string "scale"
 
 read -p "Log out to force loading all defaults? (y/N): " confirm
 if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
