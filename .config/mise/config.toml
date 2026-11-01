@@ -2,7 +2,6 @@
 bat = "latest"
 fzf = "latest"
 gitu = "latest"
-lsd = "latest"
 rg = "latest"
 starship = "latest"
 zoxide = "latest"
