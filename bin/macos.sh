@@ -5,8 +5,10 @@ export PATH="/opt/nanobrew/prefix/bin:$PATH"
 nb install --cask ghostty
 nb install --cask zed
 
+src="$(CDPATH= cd "$(dirname "$0")/.." && pwd)" || exit 1
+cd "$src" || exit 1
+
 echo "🔗 Linking dotfiles..."
-src="$(pwd)"
 link() { ln -sf "$src/$1" "$HOME/$1" && echo "  linked ~/$1"; }
 find .config .ssh -type f | while IFS= read -r f; do
   mkdir -p "$HOME/$(dirname "$f")"
