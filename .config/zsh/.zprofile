@@ -1,4 +1,4 @@
-export VISUAL="zed --wait"
+export VISUAL="zed"
 export EDITOR=$VISUAL
 export CLICOLOR=1
 export PATH="/opt/nanobrew/prefix/bin:$PATH"
