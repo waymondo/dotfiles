@@ -1,3 +1,4 @@
 export XDG_CONFIG_HOME="$HOME/.config"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/rg/config"
+export PI_CODING_AGENT_DIR="$XDG_CONFIG_HOME/pi"
