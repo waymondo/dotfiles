@@ -17,6 +17,12 @@ done
 link .hushlogin
 link .zshenv
 
+find .local/bin -type f | while IFS= read -r f; do
+  mkdir -p "$HOME/$(dirname "$f")"
+  chmod +x "$src/$f"
+  link "$f"
+done
+
 touch ~/.gitconfig.local
 
 command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
