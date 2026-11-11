@@ -1,10 +1,5 @@
 #!/bin/sh
 
-command -v /opt/nanobrew/prefix/bin/nb >/dev/null 2>&1 || curl -fsSL https://nanobrew.trilok.ai/install | bash
-export PATH="/opt/nanobrew/prefix/bin:$PATH"
-nb install --cask ghostty
-nb install --cask zed
-
 src="$(CDPATH= cd "$(dirname "$0")/.." && pwd)" || exit 1
 cd "$src" || exit 1
 
