@@ -2,6 +2,7 @@
 bat = "latest"
 fzf = "latest"
 gitu = "latest"
+helix = "latest"
 pi = "latest"
 rg = "latest"
 starship = "latest"

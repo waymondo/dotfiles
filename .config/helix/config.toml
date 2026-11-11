@@ -1,0 +1,4 @@
+theme = "base16_terminal"
+
+[editor.file-picker]
+hidden = false

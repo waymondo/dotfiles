@@ -1,0 +1,8 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "quietStartup": true,
+  "collapseChangelog": true,
+  "lastChangelogVersion": "1.5.0",
+  "defaultProvider": "openrouter",
+  "hideThinkingBlock": true
+}
