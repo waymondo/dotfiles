@@ -24,6 +24,30 @@ command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
 
 mise install -y
 
+echo "🔤 Installing Fira Code..."
+font_installed() {
+  for d in "$HOME/Library/Fonts" /Library/Fonts /System/Library/Fonts; do
+    for f in "$d"/*[Ff]ira*[Cc]ode*; do
+      [ -e "$f" ] && return 0
+    done
+  done
+  return 1
+}
+
+if font_installed; then
+  echo "  Fira Code already installed"
+else
+  fontdir=$(mktemp -d) || exit 1
+  fonturl="https://github.com/google/fonts/raw/main/ofl/firacode/FiraCode%5Bwght%5D.ttf"
+  fontfile="$fontdir/FiraCode[wght].ttf"
+  if curl -fsSL "$fonturl" -o "$fontfile"; then
+    open "$fontfile"
+    echo "  downloaded to $fontfile and opened it — hit Install in Font Book"
+  else
+    echo "  ⚠️  could not download Fira Code from $fonturl" >&2
+  fi
+fi
+
 defaults write -g KeyRepeat -int 2
 defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g com.apple.keyboard.fnState -bool true
