@@ -37,13 +37,15 @@ font_installed() {
 if font_installed; then
   echo "  Fira Code already installed"
 else
-  fontdir=$(mktemp -d) || exit 1
   fonturl="https://github.com/google/fonts/raw/main/ofl/firacode/FiraCode%5Bwght%5D.ttf"
-  fontfile="$fontdir/FiraCode[wght].ttf"
-  if curl -fsSL "$fonturl" -o "$fontfile"; then
-    open "$fontfile"
-    echo "  downloaded to $fontfile and opened it — hit Install in Font Book"
+  fontfile="$HOME/Library/Fonts/FiraCode[wght].ttf"
+  tmpfile="$fontfile.part"
+  mkdir -p "$HOME/Library/Fonts"
+  if curl -fsSL "$fonturl" -o "$tmpfile"; then
+    mv "$tmpfile" "$fontfile"
+    echo "  installed Fira Code to $fontfile"
   else
+    rm -f "$tmpfile"
     echo "  ⚠️  could not download Fira Code from $fonturl" >&2
   fi
 fi
