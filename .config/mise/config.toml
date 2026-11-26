@@ -1,5 +1,6 @@
 [tools]
 bat = "latest"
+fd = "latest"
 fzf = "latest"
 gitu = "latest"
 helix = "latest"
