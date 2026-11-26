@@ -18,11 +18,9 @@ hidden = false
 cursor-line = "warning"
 
 [keys.normal]
-S-s = ":update"
 space.y = ":sh echo %{buffer_name}:%{cursor_line} | pbcopy"
 
 [keys.insert]
-S-s = ":update"
 C-a = "goto_line_start"
 C-e = "goto_line_end_newline"
 C-b = "move_char_left"
@@ -42,5 +40,4 @@ C-g = "normal_mode"
 "A-;" = "toggle_comments"
 
 [keys.select]
-S-s = ":update"
 space.y = ":sh echo %{buffer_name}:%{selection_line_start}-%{selection_line_end} | pbcopy"
