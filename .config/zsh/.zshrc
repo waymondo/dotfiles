@@ -13,6 +13,7 @@ setopt inc_append_history
 setopt share_history
 
 autoload colors && colors
+fpath=("${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions" $fpath)
 autoload -Uz compinit && compinit
 
 eval "$(~/.local/bin/mise activate zsh)"

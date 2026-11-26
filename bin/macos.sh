@@ -24,6 +24,20 @@ command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
 
 mise install -y
 
+echo "⌨️  Installing zsh completions..."
+zfunc="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"
+mkdir -p "$zfunc"
+
+for spec in bat=autocomplete/bat.zsh fd=autocomplete/_fd rg=complete/_rg \
+  zoxide=completions/_zoxide hx=contrib/completion/hx.zsh; do
+  cmd=${spec%%=*}
+  bin=$(mise which "$cmd" 2>/dev/null) || continue
+  ln -sf "$(dirname "$bin")/${spec#*=}" "$zfunc/_$cmd" && echo "  linked _$cmd"
+done
+
+gitu completion zsh >"$zfunc/_gitu" || rm -f "$zfunc/_gitu"
+starship completions zsh >"$zfunc/_starship" || rm -f "$zfunc/_starship"
+
 echo "🔤 Installing Fira Code..."
 font_installed() {
   for d in "$HOME/Library/Fonts" /Library/Fonts /System/Library/Fonts; do
