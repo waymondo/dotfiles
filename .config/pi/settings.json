@@ -2,7 +2,13 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "quietStartup": true,
   "collapseChangelog": true,
-  "lastChangelogVersion": "1.5.0",
+  "lastChangelogVersion": "1.6.0",
+  "defaultTools": [
+    "+codemode",
+    "+grep",
+    "+find"
+  ],
   "defaultProvider": "openrouter",
+  "showHardwareCursor": true,
   "hideThinkingBlock": true
 }
