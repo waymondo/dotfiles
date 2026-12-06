@@ -1,0 +1,7 @@
+menu_bar = false
+mode = "split"
+theme = "terminal"
+transparent_background = true
+
+[vcs]
+watch = true
