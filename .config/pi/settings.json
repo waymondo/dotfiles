@@ -2,13 +2,14 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "quietStartup": true,
   "collapseChangelog": true,
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultTools": [
     "+codemode",
     "+grep",
     "+find"
   ],
   "defaultProvider": "openrouter",
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1017",
   "showHardwareCursor": true,
   "hideThinkingBlock": true
 }

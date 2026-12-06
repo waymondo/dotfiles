@@ -20,3 +20,5 @@
   renames = true
 [include]
   path = ~/.gitconfig.local
+[core]
+  pager = hunk pager

@@ -24,6 +24,10 @@ command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
 
 mise install -y
 
+echo "🧭 Installing Hunk review skill..."
+mkdir -p "$HOME/.agents/skills/hunk-review"
+hunk skill show hunk-review >"$HOME/.agents/skills/hunk-review/SKILL.md"
+
 echo "⌨️  Installing zsh completions..."
 zfunc="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"
 mkdir -p "$zfunc"
