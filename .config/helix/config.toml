@@ -17,9 +17,6 @@ hidden = false
 [editor.inline-diagnostics]
 cursor-line = "warning"
 
-[keys.normal]
-space.y = ":sh echo %{buffer_name}:%{cursor_line} | pbcopy"
-
 [keys.insert]
 C-a = "goto_line_start"
 C-e = "goto_line_end_newline"
@@ -38,6 +35,3 @@ C-v = "page_down"
 C-l = "align_view_center"
 C-g = "normal_mode"
 "A-;" = "toggle_comments"
-
-[keys.select]
-space.y = ":sh echo %{buffer_name}:%{selection_line_start}-%{selection_line_end} | pbcopy"

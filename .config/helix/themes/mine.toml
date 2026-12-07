@@ -1,14 +1,3 @@
-# base16_transparent, with the vertical ruler lines made invisible.
-#
-# "default" resolves to Color::Reset in Helix's theme palette, so ruler cells are
-# painted with the terminal's own background instead of base16_transparent's
-# "ui.virtual.ruler" = { bg = "gray" } (#7f7f7f). That reads as transparent
-# because base16_transparent leaves `ui.background` unset, i.e. the editor
-# background already *is* the terminal background. Against a theme that paints
-# its own background, this scope would show up as a stripe of terminal bg.
-#
-# This governs the drawn lines for every file type at once, so per-language
-# `rulers = []` overrides in languages.toml aren't needed for looks.
 inherits = "base16_transparent"
 
 "ui.virtual.ruler" = { bg = "default" }
