@@ -70,6 +70,7 @@ else
   fi
 fi
 
+defaults write -g AppleInterfaceStyleSwitchesAutomatically -bool true
 defaults write -g KeyRepeat -int 2
 defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g com.apple.keyboard.fnState -bool true
@@ -80,9 +81,12 @@ defaults write com.apple.LaunchServices LSQuarantine -bool false
 defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 defaults write com.apple.dock mineffect -string "scale"
 defaults write com.apple.dock autohide -bool true
+defaults write com.apple.WindowManager StandardHideWidgets -bool true
+defaults write com.apple.WindowManager StageManagerHideWidgets -bool true
 
-read -p "Log out to force loading all defaults? (y/N): " confirm
-if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
+printf "Log out to force loading all defaults? (y/N): "
+read -r confirm
+if [ "$confirm" = "y" ] || [ "$confirm" = "Y" ]; then
   osascript -e 'tell application "System Events" to log out'
 else
   echo "✅ Done"
