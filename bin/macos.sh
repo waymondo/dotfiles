@@ -21,8 +21,10 @@ done
 touch ~/.gitconfig.local
 
 command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
 
 mise install -y
+eval "$(mise env -s bash)"
 
 echo "🧭 Installing Hunk review skill..."
 mkdir -p "$HOME/.agents/skills/hunk-review"
@@ -56,7 +58,7 @@ if font_installed; then
   echo "  Fira Code already installed"
 else
   fonturl="https://github.com/google/fonts/raw/main/ofl/firacode/FiraCode%5Bwght%5D.ttf"
-  fontfile="$HOME/Library/Fonts/FiraCode[wght].ttf"
+  fontfile="$HOME/Library/Fonts/FiraCode.ttf"
   tmpfile="$fontfile.part"
   mkdir -p "$HOME/Library/Fonts"
   if curl -fsSL "$fonturl" -o "$tmpfile"; then
@@ -77,6 +79,7 @@ defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 defaults write com.apple.dock mineffect -string "scale"
+defaults write com.apple.dock autohide -bool true
 
 read -p "Log out to force loading all defaults? (y/N): " confirm
 if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
