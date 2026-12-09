@@ -21,11 +21,3 @@ eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 eval "$(wt config shell init zsh)"
-
-fzp() {
-  [[ -o zle ]] && zle -I
-  command fzp "$@"
-  [[ -o zle ]] && zle reset-prompt
-}
-zle -N fzp
-bindkey '^Xp' fzp
