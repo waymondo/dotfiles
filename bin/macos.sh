@@ -43,6 +43,7 @@ done
 
 gitu completion zsh >"$zfunc/_gitu" || rm -f "$zfunc/_gitu"
 starship completions zsh >"$zfunc/_starship" || rm -f "$zfunc/_starship"
+hunk completion zsh >"$zfunc/_hunk" || rm -f "$zfunc/_hunk"
 
 echo "🔤 Installing Fira Code..."
 font_installed() {

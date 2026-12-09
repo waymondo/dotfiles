@@ -20,6 +20,7 @@ eval "$(~/.local/bin/mise activate zsh)"
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
+eval "$(wt config shell init zsh)"
 
 fzp() {
   [[ -o zle ]] && zle -I
