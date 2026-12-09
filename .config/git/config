@@ -1,6 +1,7 @@
 [push]
-  default = matching
   autoSetupRemote = true
+[remote]
+  pushDefault = origin
 [fetch]
   prune = true
 [advice]
