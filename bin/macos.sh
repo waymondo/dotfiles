@@ -72,19 +72,25 @@ else
 fi
 
 defaults write -g AppleInterfaceStyleSwitchesAutomatically -bool true
+defaults write -g AppleICUForce24HourTime -bool true
 defaults write -g KeyRepeat -int 2
 defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g com.apple.keyboard.fnState -bool true
+defaults write com.apple.HIToolbox AppleFnUsageType -int 0
 defaults write -g com.apple.mouse.scaling -float 4.0
 defaults write -g NSAutomaticCapitalizationEnabled -bool false
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write com.apple.LaunchServices LSQuarantine -bool false
-defaults write com.apple.desktopservices DSDontWriteNetworkStores true
-defaults write com.apple.dock mineffect -string "scale"
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.WindowManager StandardHideWidgets -bool true
 defaults write com.apple.WindowManager StageManagerHideWidgets -bool true
+defaults write -g AppleKeyboardUIMode -int 2
+defaults write -g NSNavPanelExpandedStateForSaveMode -bool true
+defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
 
+killall Dock Finder
 printf "Log out to force loading all defaults? (y/N): "
 read -r confirm
 if [ "$confirm" = "y" ] || [ "$confirm" = "Y" ]; then
