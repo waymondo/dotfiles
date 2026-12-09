@@ -9,7 +9,6 @@ find .config .ssh -type f | while IFS= read -r f; do
   mkdir -p "$HOME/$(dirname "$f")"
   link "$f"
 done
-link .hushlogin
 link .zshenv
 
 find .local/bin -type f | while IFS= read -r f; do
@@ -18,7 +17,8 @@ find .local/bin -type f | while IFS= read -r f; do
   link "$f"
 done
 
-touch ~/.gitconfig.local
+touch ~/.hushlogin ~/.gitconfig.local
+git config filter.pi-settings.clean 'jq "del(.lastChangelogVersion, .defaultProvider, .defaultModel)"'
 
 command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"
