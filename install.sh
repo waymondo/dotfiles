@@ -95,6 +95,7 @@ if [ "$(uname)" = Darwin ]; then
   defaults write -g AppleKeyboardUIMode -int 2
   defaults write -g NSNavPanelExpandedStateForSaveMode -bool true
   defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
+  defaults write -g com.apple.trackpad.scaling -float 1.5
 
   killall Dock Finder
 
