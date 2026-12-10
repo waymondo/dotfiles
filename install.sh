@@ -33,7 +33,7 @@ find .config .ssh -type f | while IFS= read -r f; do
 done
 link .zshenv
 
-touch ~/.hushlogin ~/.gitconfig.local
+touch ~/.hushlogin ~/.gitconfig.local ~/.zprofile.local
 git config filter.pi-settings.clean 'jq "del(.lastChangelogVersion, .defaultProvider, .defaultModel)"'
 
 command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
