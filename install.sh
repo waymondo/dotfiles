@@ -1,6 +1,28 @@
 #!/bin/sh
 
-src="$(CDPATH= cd "$(dirname "$0")" && pwd)" || exit 1
+main() {
+if [ "$(uname)" = Darwin ] && ! xcode-select -p >/dev/null 2>&1; then
+  echo "❌ git is required. Run: xcode-select --install" >&2
+  exit 1
+elif ! command -v git >/dev/null 2>&1; then
+  echo "❌ git is required." >&2
+  exit 1
+fi
+
+case "$0" in
+  install.sh | */install.sh)
+    src="$(CDPATH= cd "$(dirname "$0")" && pwd)" || exit 1
+    ;;
+  *)
+    src="$HOME/dotfiles"
+    if [ ! -d "$src/.git" ]; then
+      [ -e "$src" ] && { echo "❌ $src exists and is not a git repo" >&2; exit 1; }
+      echo "📦 Cloning dotfiles to $src..."
+      git clone https://github.com/waymondo/mondotfiles.git "$src" || exit 1
+      git -C "$src" remote set-url --push origin git@github.com:waymondo/mondotfiles.git
+    fi
+    ;;
+esac
 cd "$src" || exit 1
 
 echo "🔗 Linking dotfiles..."
@@ -77,10 +99,13 @@ if [ "$(uname)" = Darwin ]; then
   killall Dock Finder
 
   printf "Log out to force loading all defaults? (y/N): "
-  read -r confirm
+  read -r confirm </dev/tty
   if [ "$confirm" = "y" ] || [ "$confirm" = "Y" ]; then
     osascript -e 'tell application "System Events" to log out'
   fi
 fi
 
 echo "✅ Done"
+}
+
+main "$@"
