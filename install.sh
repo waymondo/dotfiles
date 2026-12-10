@@ -18,8 +18,8 @@ case "$0" in
     if [ ! -d "$src/.git" ]; then
       [ -e "$src" ] && { echo "❌ $src exists and is not a git repo" >&2; exit 1; }
       echo "📦 Cloning dotfiles to $src..."
-      git clone https://github.com/waymondo/mondotfiles.git "$src" || exit 1
-      git -C "$src" remote set-url --push origin git@github.com:waymondo/mondotfiles.git
+      git clone https://github.com/waymondo/dotfiles.git "$src" || exit 1
+      git -C "$src" remote set-url --push origin git@github.com:waymondo/dotfiles.git
     fi
     ;;
 esac

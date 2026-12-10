@@ -1,7 +1,7 @@
 # dotfiles
 
 ```
-curl -fsSL https://raw.githubusercontent.com/waymondo/mondotfiles/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/waymondo/dotfiles/main/install.sh | sh
 ```
 
 requires git. on macOS, run `xcode-select --install` first.
