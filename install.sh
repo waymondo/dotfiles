@@ -11,12 +11,6 @@ find .config .ssh -type f | while IFS= read -r f; do
 done
 link .zshenv
 
-find .local/bin -type f | while IFS= read -r f; do
-  mkdir -p "$HOME/$(dirname "$f")"
-  chmod +x "$src/$f"
-  link "$f"
-done
-
 touch ~/.hushlogin ~/.gitconfig.local
 git config filter.pi-settings.clean 'jq "del(.lastChangelogVersion, .defaultProvider, .defaultModel)"'
 
@@ -26,7 +20,6 @@ export PATH="$HOME/.local/bin:$PATH"
 mise install -y
 eval "$(mise env -s bash)"
 
-echo "🧭 Installing Hunk review skill..."
 mkdir -p "$HOME/.agents/skills/hunk-review"
 hunk skill show hunk-review >"$HOME/.agents/skills/hunk-review/SKILL.md"
 
@@ -38,7 +31,7 @@ for spec in bat=autocomplete/bat.zsh fd=autocomplete/_fd rg=complete/_rg \
   zoxide=completions/_zoxide hx=contrib/completion/hx.zsh; do
   cmd=${spec%%=*}
   bin=$(mise which "$cmd" 2>/dev/null) || continue
-  ln -sf "$(dirname "$bin")/${spec#*=}" "$zfunc/_$cmd" && echo "  linked _$cmd"
+  ln -sf "$(dirname "$bin")/${spec#*=}" "$zfunc/_$cmd"
 done
 
 gitu completion zsh >"$zfunc/_gitu" || rm -f "$zfunc/_gitu"
