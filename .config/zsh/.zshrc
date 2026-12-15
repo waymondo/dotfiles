@@ -21,3 +21,7 @@ eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 eval "$(wt config shell init zsh)"
+
+_title_preexec() { print -rn -- $'\e]2;'"${1%% *} - ${PWD:t}"$'\a' }
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec _title_preexec
