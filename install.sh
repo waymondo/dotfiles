@@ -41,6 +41,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 mise install -y
 eval "$(mise env -s bash)"
+zellij setup --install-desktop-entry
 
 mkdir -p "$HOME/.agents/skills/hunk-review"
 hunk skill show hunk-review >"$HOME/.agents/skills/hunk-review/SKILL.md"

@@ -1,0 +1,18 @@
+bars_hidden_on_start "all"
+pane_frame_style "full"
+pane_frames true
+show_release_notes false
+show_setup_screen false
+show_startup_tips false
+terminal {
+    font "Fira Code"
+    font_size 15
+    startup_mode "maximized"
+    window_decorations false
+}
+theme "one-half-dark"
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
