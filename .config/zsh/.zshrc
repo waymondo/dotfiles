@@ -23,5 +23,7 @@ eval "$(starship init zsh)"
 eval "$(wt config shell init zsh)"
 
 _title_preexec() { print -rn -- $'\e]2;'"${1%% *} - ${PWD:t}"$'\a' }
+_title_precmd() { print -rn -- $'\e]2;\a' }
 autoload -Uz add-zsh-hook
 add-zsh-hook preexec _title_preexec
+add-zsh-hook precmd _title_precmd
