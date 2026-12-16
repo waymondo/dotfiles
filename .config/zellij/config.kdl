@@ -1,5 +1,5 @@
 bars_hidden_on_start "all"
-keybinds preset="unlock-first" primary="Ctrl" secondary="Alt" {
+keybinds preset="unlock-first" primary="Ctrl" secondary="Super" {
 }
 pane_frame_style "full"
 pane_frames true
