@@ -1,4 +1,6 @@
 bars_hidden_on_start "all"
+keybinds preset="unlock-first" primary="Ctrl" secondary="Alt" {
+}
 pane_frame_style "full"
 pane_frames true
 show_release_notes false
