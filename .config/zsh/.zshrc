@@ -22,8 +22,14 @@ eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 eval "$(wt config shell init zsh)"
 
-_title_preexec() { print -rn -- $'\e]2;'"${1%% *} - ${PWD:t}"$'\a' }
-_title_precmd() { print -rn -- $'\e]2;\a' }
+_title_preexec() {
+  { sleep 0.01; print -rn -- $'\e]2;'"${1%% *} - ${PWD:t}"$'\a' } &!
+  _title_job=$!
+}
+_title_precmd() {
+  [[ -n $_title_job ]] && { kill $_title_job 2>/dev/null; unset _title_job }
+  print -rn -- $'\e]2;'"❯ - ${PWD:t}"$'\a'
+}
 autoload -Uz add-zsh-hook
 add-zsh-hook preexec _title_preexec
 add-zsh-hook precmd _title_precmd
