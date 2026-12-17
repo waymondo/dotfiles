@@ -34,7 +34,7 @@ done
 link .zshenv
 
 touch ~/.hushlogin ~/.gitconfig.local ~/.zprofile.local
-git config filter.pi-settings.clean 'jq "del(.lastChangelogVersion, .defaultProvider, .defaultModel)"'
+git config filter.pi-settings.clean 'jq "del(.lastChangelogVersion, .defaultProvider, .defaultModel, .defaultThinkingLevel, .warnings)"'
 
 command -v mise >/dev/null 2>&1 || curl https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"

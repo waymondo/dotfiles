@@ -8,8 +8,5 @@
     "+find"
   ],
   "showHardwareCursor": true,
-  "hideThinkingBlock": true,
-  "warnings": {
-    "anthropicExtraUsage": false
-  }
+  "hideThinkingBlock": true
 }
