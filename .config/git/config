@@ -23,3 +23,5 @@
   path = ~/.gitconfig.local
 [core]
   pager = hunk pager
+[rebase]
+  autoStash = true
