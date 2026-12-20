@@ -7,6 +7,9 @@ trim-final-newlines = true
 trim-trailing-whitespace = true
 end-of-line-diagnostics = "hint"
 
+[editor.soft-wrap]
+enable = true
+
 [editor.lsp]
 display-progress-messages = true
 display-inlay-hints = true
