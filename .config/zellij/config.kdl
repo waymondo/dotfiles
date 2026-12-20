@@ -8,11 +8,14 @@ show_setup_screen false
 show_startup_tips false
 terminal {
     font "Fira Code"
-    font_size 15
+    font_size 16
+    font_weight 500
+    padding 1
+    padding_balance true
     startup_mode "maximized"
     window_decorations false
 }
-theme "one-half-dark"
+theme "mine"
 ui {
     pane_frames {
         rounded_corners true
